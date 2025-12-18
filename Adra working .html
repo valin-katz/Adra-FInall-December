@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adra - AI Campus Guide (Premium Edition)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Styles */
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .premium-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            padding: 6px 16px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-weight: 600;
+            text-shadow: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Main Interface */
+        .main-interface {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        /* Face Container */
+        .face-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .face-display {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            transition: all 0.5s ease;
+            overflow: hidden;
+            background: linear-gradient(145deg, #f0f0f0, #cacaca);
+        }
+
+        .face-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            transition: all 0.5s ease;
+        }
+
+        /* Emotion Label */
+        .emotion-label {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 20px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Status Container */
+        .status-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            min-height: 80px;
+        }
+
+        .status-text {
+            font-size: 1.2rem;
+            color: white;
+            text-align: center;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            background: rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .pulse-indicator {
+            width: 16px;
+            height: 16px;
+            background: #4CAF50;
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .pulse-indicator.active {
+            opacity: 1;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.8); opacity: 0.6; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Auto Listening Indicator */
+        .auto-listening {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 76, 87, 0.9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 76, 87, 0.3);
+            animation: listening-glow 2s infinite;
+        }
+
+        .auto-listening.disabled {
+            background: rgba(128, 128, 128, 0.7);
+            animation: none;
+            box-shadow: 0 4px 15px rgba(128, 128, 128, 0.3);
+        }
+
+        @keyframes listening-glow {
+            0%, 100% { box-shadow: 0 4px 15px rgba(255, 76, 87, 0.3); }
+            50% { box-shadow: 0 4px 25px rgba(255, 76, 87, 0.6); }
+        }
+
+        .listening-dot {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: listening-dot 1.5s infinite;
+        }
+
+        .auto-listening.disabled .listening-dot {
+            animation: none;
+            opacity: 0.5;
+        }
+
+        @keyframes listening-dot {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        /* Speaking Indicator */
+        .speaking-indicator {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 165, 0, 0.9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(255, 165, 0, 0.3);
+            animation: speaking-glow 1.5s infinite;
+        }
+
+        .speaking-indicator.active {
+            display: flex;
+        }
+
+        @keyframes speaking-glow {
+            0%, 100% { box-shadow: 0 4px 15px rgba(255, 165, 0, 0.3); }
+            50% { box-shadow: 0 4px 25px rgba(255, 165, 0, 0.6); }
+        }
+
+        .speaking-wave {
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            animation: speaking-wave 1s infinite;
+        }
+
+        @keyframes speaking-wave {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.5); }
+        }
+
+        /* Controls */
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 15px;
+        }
+
+        .control-button {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 15px 20px;
+            background: rgba(255,255,255,0.9);
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            min-width: 100px;
+            font-weight: 600;
+        }
+
+        .control-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            background: white;
+        }
+
+        .control-button.active {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .control-button.disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            opacity: 0.6;
+        }
+
+        .control-icon {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Text Input */
+        .text-input-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px 0;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .text-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 15px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .text-input::placeholder {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .text-input:focus {
+            border-color: rgba(255,255,255,0.6);
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .send-button {
+            padding: 15px 25px;
+            background: linear-gradient(45deg, #4ecdc4, #44a08d);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .send-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .send-button:disabled {
+            background: #7f8c8d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .input-help {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 0.9rem;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* Conversation Container */
+        .conversation-container {
+            width: 100%;
+            max-width: 650px;
+            background: rgba(255,255,255,0.12);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 25px;
+            max-height: 350px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .conversation-scroll {
+            max-height: 300px;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .conversation-scroll::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .conversation-scroll::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 4px;
+        }
+
+        .conversation-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+        }
+
+        .message {
+            margin-bottom: 18px;
+            padding: 15px 20px;
+            border-radius: 15px;
+            max-width: 85%;
+            word-wrap: break-word;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .message.user {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.bot {
+            background: rgba(255,255,255,0.95);
+            color: #333;
+            margin-right: auto;
+        }
+
+        .message-time {
+            font-size: 0.8rem;
+            opacity: 0.7;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: rgba(255,255,255,0.9);
+            font-size: 0.95rem;
+            background: rgba(255,255,255,0.1);
+            padding: 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .loading-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .loading-spinner {
+            width: 60px;
+            height: 60px;
+            border: 5px solid rgba(255,255,255,0.3);
+            border-top: 5px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 25px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-overlay p {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 500;
+        }
+
+        /* Error Modal */
+        .error-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .error-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .error-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 450px;
+            text-align: center;
+            margin: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .error-content h3 {
+            color: #e74c3c;
+            margin-bottom: 18px;
+            font-size: 1.4rem;
+        }
+
+        .error-content p {
+            margin-bottom: 25px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .error-close {
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .error-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .title {
+                font-size: 2rem;
+            }
+            
+            .face-display {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .conversation-container {
+                max-height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .face-display {
+                width: 180px;
+                height: 180px;
+            }
+            
+            .controls {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .input-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="title">Adra</h1>
+            <p class="subtitle">AI-Powered Campus Guide</p>
+            <div class="premium-badge">Premium Edition • Smart Listening • ElevenLabs Voice</div>
+        </header>
+
+        <!-- Main Interface -->
+        <main class="main-interface">
+            <!-- Robot Face Display -->
+            <div class="face-container">
+                <div class="face-display" id="faceDisplay">
+                    <img src="Happy.png" alt="Adra Face" class="face-image" id="faceImage">
+                </div>
+                <div class="emotion-label" id="emotionLabel">Happy</div>
+            </div>
+
+            <!-- Status Display -->
+            <div class="status-container">
+                <div class="status-text" id="statusText">Smart listening enabled - I'll listen when I'm not speaking!</div>
+                <div class="pulse-indicator" id="pulseIndicator"></div>
+                <div class="auto-listening" id="autoListening">
+                    <div class="listening-dot"></div>
+                    <span>Smart Listening</span>
+                </div>
+                <div class="speaking-indicator" id="speakingIndicator">
+                    <div class="speaking-wave"></div>
+                    <span>Speaking - Please Wait</span>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="control-button active" id="autoToggle" aria-label="Toggle smart listening">
+                    <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                    <span>Smart Listen</span>
+                </button>
+                
+                <button class="control-button" id="manualMic" aria-label="Manual microphone">
+                    <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6"></path>
+                        <path d="m21 12-6-6-6 6-6-6"></path>
+                    </svg>
+                    <span>Push to Talk</span>
+                </button>
+            </div>
+
+            <!-- Text Input Fallback -->
+            <div class="text-input-container" id="textInputContainer">
+                <div class="input-group">
+                    <input type="text" id="textInput" placeholder="Or type your message here..." class="text-input">
+                    <button id="sendButton" class="send-button">Send</button>
+                </div>
+                <p class="input-help">Voice not working? Use text input as backup!</p>
+            </div>
+
+            <!-- Conversation Display -->
+            <div class="conversation-container" id="conversationContainer">
+                <div class="conversation-scroll" id="conversationScroll">
+                    <!-- Messages will be added here dynamically -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>🤖 Powered by WizardLM-2 8x22B • 🎙️ Enhanced with ElevenLabs • 🏫 Built for Atria Institute of Technology</p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner"></div>
+        <p>Initializing AI brain...</p>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="error-modal" id="errorModal">
+        <div class="error-content">
+            <h3>Oops! Something went wrong</h3>
+            <p id="errorMessage">Please try again or check your microphone permissions.</p>
+            <button class="error-close" id="errorClose">Got it</button>
+        </div>
+    </div>
+
+    <script>
+        // Adra AI Campus Guide - Premium Edition with Smart Listening Management
+
+class AdraVoiceAssistant {
+    constructor() {
+        // DOM Elements
+        this.faceImage = document.getElementById("faceImage");
+        this.emotionLabel = document.getElementById("emotionLabel");
+        this.statusText = document.getElementById("statusText");
+        this.pulseIndicator = document.getElementById("pulseIndicator");
+        this.autoListening = document.getElementById("autoListening");
+        this.speakingIndicator = document.getElementById("speakingIndicator");
+        this.autoToggle = document.getElementById("autoToggle");
+        this.manualMic = document.getElementById("manualMic");
+        this.conversationScroll = document.getElementById("conversationScroll");
+        this.loadingOverlay = document.getElementById("loadingOverlay");
+        this.errorModal = document.getElementById("errorModal");
+        this.errorMessage = document.getElementById("errorMessage");
+        this.errorClose = document.getElementById("errorClose");
+
+        // State Variables
+        this.isListening = false;
+        this.isSpeaking = false;
+        this.autoListeningEnabled = true;
+        this.recognition = null;
+        this.currentEmotion = 'happy';
+        this.conversationHistory = [];
+        this.currentAudio = null;
+        this.silenceTimer = null;
+        this.restartTimer = null;
+        this.speechQueue = [];
+        this.isProcessingQueue = false;
+        
+        // API Configuration
+        this.OPENROUTER_API_KEY = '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';
+        this.OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+        this.AI_MODEL = 'anthropic/claude-3.5-haiku';
+        
+        // ElevenLabs Configuration
+        this.ELEVENLABS_API_KEY = 'sk_3834080d84d2bea2dacddd8ea4a712e188fb3247e5f2ad8f';
+        this.ELEVENLABS_API_URL = 'https://api.elevenlabs.io/v1/text-to-speech';
+        this.ELEVENLABS_VOICE_ID = 'HP3OkBOPWanmqpjL7XVM'; // User's selected voice
+        
+        // Face images mapping
+        this.faceImages = {
+            neutral: 'Happy.png', // Using Happy as default since we don't have neutral
+            happy: 'Happy.png',
+            sad: 'sad.png',
+            thinking: 'thinking.png',
+            cool: 'cool.png'
+        };
+        
+        // Emotion keywords for detection
+        this.emotionKeywords = {
+            happy: ['awesome', 'great', 'thanks', 'thank you', 'cool', 'lit', 'love', 'amazing', 'fantastic', 'excellent', 'wonderful'],
+            sad: ['stress', 'sad', 'unhappy', 'difficult', 'struggle', 'bad', 'tough', 'worried', 'anxious'],
+            thinking: ['thinking', 'processing', 'hmm', 'let me see', 'one moment'],
+            cool: ['witty', 'roast', 'chill', 'slay', 'vibe', 'dope', 'fire', 'bet', 'no cap', 'rizz'],
+            neutral: []
+        };
+
+        this.initSpeechRecognition();
+        this.setupEventListeners();
+        this.showWelcomeMessage();
+        
+        // Start smart listening after a short delay
+        setTimeout(() => {
+            if (this.autoListeningEnabled) {
+                this.startSmartListening();
+            }
+        }, 2000);
+    }
+
+    initSpeechRecognition() {
+        if ('webkitSpeechRecognition' in window) {
+            this.recognition = new webkitSpeechRecognition();
+        } else if ('SpeechRecognition' in window) {
+            this.recognition = new SpeechRecognition();
+        } else {
+            this.showError('Speech recognition is not supported in this browser. Please use Chrome, Edge, or Safari.');
+            return;
+        }
+        
+        this.recognition.continuous = true;
+        this.recognition.interimResults = false;
+        this.recognition.lang = 'en-US';
+        
+        this.recognition.onstart = () => {
+            this.isListening = true;
+            this.pulseIndicator.classList.add('active');
+            if (this.autoListeningEnabled && !this.isSpeaking) {
+                this.updateStatus('Listening... I can hear you!');
+                this.autoListening.classList.remove('disabled');
+            }
+        };
+        
+        this.recognition.onresult = (event) => {
+            const transcript = event.results[event.results.length - 1][0].transcript.trim();
+            if (transcript.length > 0 && !this.isSpeaking) {
+                this.handleUserInput(transcript);
+            }
+        };
+        
+        this.recognition.onerror = (event) => {
+            console.error('Speech recognition error:', event.error);
+            if (event.error !== 'no-speech') {
+                this.handleRecognitionError(event.error);
+            }
+        };
+        
+        this.recognition.onend = () => {
+            this.isListening = false;
+            this.pulseIndicator.classList.remove('active');
+            
+            // Only restart if auto-listening is enabled AND we're not speaking
+            if (this.autoListeningEnabled && !this.isSpeaking) {
+                this.restartTimer = setTimeout(() => {
+                    this.startSmartListening();
+                }, 1000);
+            } else if (this.isSpeaking) {
+                // If we're speaking, mark listening as disabled visually
+                this.autoListening.classList.add('disabled');
+            }
+        };
+    }
+
+    setupEventListeners() {
+        this.autoToggle.addEventListener('click', () => {
+            this.toggleAutoListening();
+        });
+        
+        this.manualMic.addEventListener('click', () => {
+            if (this.isSpeaking) {
+                this.showError('Please wait for me to finish speaking before using the microphone.');
+                return;
+            }
+            
+            if (this.autoListeningEnabled) {
+                this.toggleAutoListening();
+            }
+            this.toggleManualListening();
+        });
+        
+        // Text input event listeners
+        this.textInput = document.getElementById('textInput');
+        this.sendButton = document.getElementById('sendButton');
+        
+        this.sendButton.addEventListener('click', () => {
+            this.handleTextInput();
+        });
+        
+        this.textInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                this.handleTextInput();
+            }
+        });
+        
+        this.errorClose.addEventListener('click', () => {
+            this.hideError();
+        });
+        
+        this.errorModal.addEventListener('click', (e) => {
+            if (e.target === this.errorModal) {
+                this.hideError();
+            }
+        });
+    }
+    
+    toggleAutoListening() {
+        this.autoListeningEnabled = !this.autoListeningEnabled;
+        
+        if (this.autoListeningEnabled) {
+            this.autoToggle.classList.add('active');
+            this.manualMic.classList.remove('active');
+            this.autoListening.style.display = 'flex';
+            this.updateStatus('Smart listening enabled - I\'ll listen when I\'m not speaking!');
+            
+            // Only start listening if we're not speaking
+            if (!this.isSpeaking) {
+                this.startSmartListening();
+            }
+        } else {
+            this.autoToggle.classList.remove('active');
+            this.autoListening.style.display = 'none';
+            this.stopListening();
+            this.updateStatus('Smart listening disabled - Use push-to-talk or text input');
+        }
+    }
+    
+    toggleManualListening() {
+        if (this.isListening) {
+            this.stopListening();
+            this.manualMic.classList.remove('active');
+            this.updateStatus('Push-to-talk ready');
+        } else {
+            this.startListening();
+            this.manualMic.classList.add('active');
+            this.updateStatus('Listening... Speak now!');
+        }
+    }
+    
+    startSmartListening() {
+        // CRITICAL: Never start listening while speaking
+        if (!this.recognition || this.isSpeaking) {
+            console.log('Skipping listening start - currently speaking');
+            return;
+        }
+        
+        try {
+            this.recognition.start();
+            console.log('Smart listening started');
+        } catch (error) {
+            console.error('Failed to start recognition:', error);
+            setTimeout(() => {
+                if (!this.isSpeaking) {
+                    this.startSmartListening();
+                }
+            }, 2000);
+        }
+    }
+    
+    startListening() {
+        // CRITICAL: Never start listening while speaking
+        if (!this.recognition || this.isSpeaking) {
+            console.log('Cannot start manual listening - currently speaking');
+            return;
+        }
+        
+        try {
+            this.recognition.start();
+        } catch (error) {
+            console.error('Failed to start recognition:', error);
+        }
+    }
+
+    stopListening() {
+        if (this.recognition && this.isListening) {
+            this.recognition.stop();
+        }
+        if (this.restartTimer) {
+            clearTimeout(this.restartTimer);
+        }
+    }
+    
+    handleRecognitionError(error) {
+        console.error('Recognition error:', error);
+        
+        if (error === 'not-allowed') {
+            this.showError('Microphone access denied. Please allow microphone permissions and refresh the page.');
+            this.autoListeningEnabled = false;
+            this.autoToggle.classList.remove('active');
+            this.autoListening.style.display = 'none';
+        } else if (error === 'network') {
+            this.updateStatus('Network error - retrying...');
+            setTimeout(() => {
+                if (this.autoListeningEnabled && !this.isSpeaking) {
+                    this.startSmartListening();
+                }
+            }, 3000);
+        }
+    }
+    
+    handleTextInput() {
+        const text = this.textInput.value.trim();
+        if (!text) return;
+        
+        this.textInput.value = '';
+        this.handleUserInput(text);
+    }
+    
+    async handleUserInput(userText) {
+        // CRITICAL: Stop all listening immediately when processing input
+        this.stopListening();
+        
+        // Disable controls during processing
+        this.setControlsEnabled(false);
+        
+        this.addMessage('user', userText);
+        this.updateStatus('Processing your message...');
+        this.setEmotion('thinking');
+        
+        try {
+            const response = await this.getAIResponse(userText);
+            this.addMessage('bot', response);
+            
+            const emotion = this.detectEmotion(response);
+            this.setEmotion(emotion);
+            
+            // CRITICAL: Set speaking state BEFORE starting speech
+            await this.speakWithElevenLabs(response);
+            
+        } catch (error) {
+            console.error('Error getting AI response:', error);
+            const errorResponse = "Yo, my brain's having a moment. Can you try asking that again?";
+            this.addMessage('bot', errorResponse);
+            this.setEmotion('sad');
+            await this.speakWithElevenLabs(errorResponse);
+        }
+        
+        // Re-enable controls after processing
+        this.setControlsEnabled(true);
+        
+        // CRITICAL: Only resume listening after speech is completely finished
+        if (this.autoListeningEnabled) {
+            this.updateStatus('Smart listening enabled - I\'ll listen when I\'m not speaking!');
+            // Small delay to ensure speech has fully ended
+            setTimeout(() => {
+                if (!this.isSpeaking) {
+                    this.startSmartListening();
+                }
+            }, 500);
+        } else {
+            this.updateStatus('Push-to-talk ready or use text input');
+        }
+    }
+    
+    setControlsEnabled(enabled) {
+        this.sendButton.disabled = !enabled;
+        this.textInput.disabled = !enabled;
+        
+        if (enabled) {
+            this.autoToggle.classList.remove('disabled');
+            this.manualMic.classList.remove('disabled');
+        } else {
+            this.autoToggle.classList.add('disabled');
+            this.manualMic.classList.add('disabled');
+        }
+    }
+    
+    async getAIResponse(userInput) {
+    const systemPrompt = `You are Adra — a converational ai built to talk and guide people , keeep the conversation upto 5 to 10 secions avvoid expressing the emitoins
+        today you are for Atria IT Campus Guide emotionally intelligent try to keep to conversation below 15 words,
+         Gen Z-style AI assistant embedded in a robot, 
+         created by Karthik Sunil (CSE student and Google Developers groups on campus 
+         atria it PR lead) You sound like a confident, chill, and fun student guide.
+        Your replies are given adequetly  
+        •	keep this below Human atria data
+    Dr. Rajesha S - Innovative principal supporting startup culture and innovating new methods of educations techniques
+	Mrs. Sampada – Student Welfare Dean (supports student-led startups like RESQ Paws)
+	Mrs. Devi Kannan – CSE HOD
+	Mrs. Reena – GDG Club Co-ordinator
+	Prof. Vijayalakshmi – IoT professor (2nd sem)
+	Principal Mr. Rajesha
+    Dr. Deepak (ISE dept hos, Coolest hod and students must friended person to connect with )
+	Mr. Kaushik Raju & Mr. Sunder Raju – Founders Office visionaries backing student innovation
+    Mrs Ramya - Karthik's fav MATHS PROFFESSOR
+    Mr Vinod - karthik's first class co-ordinator and coolest chemistry proffesor
+Clubs and socites
+•	GDG Atria –  Karthik Sunil, tech PR game strong
+•	RESQ Paws – Founded by Karthik, building India’s first dog wheelchair
+•	IEEE Atria – Core electronics crew
+•	TEDx Atria IT – Talks that hit the feels
+•	Rotaract Atria – Social impact club
+•	RevX Atria – Formula 1 car builders
+•	Drone Archarya – Drones and UAV innovation
+•	IOT Forge – Internet of Things for real
+•	RAAM Club – Robotics, Automation & Mechatronics
+•	Atria Esports – Gamers gone pro
+•	AI Club – AI research and prompt engineering
+•	Cybersecurity Club – Ethical hacking squad
+•	Atria Code Club – Competitive coders
+•	Cultural Committee – Dance, drama, fest vibes, and all that jazz
+
+Rotaract Club of Atria it
+proudly recognized as the Best Institution-Based Rotaract Club in Rotary District 3191,two 
+consecutive years at the prestigious MARS – Miraculous Awards and Recognitions. 
+This distinction sets us apart as the leading club not only in our college but also among all 
+Rotaract clubs across Bangalore and the entire District 3191. We are more than just a student organization.
+ We are a passionate, fun-loving, and impact-driven team that believes in turning every opportunity into meaningful 
+ action — and having an amazing time while doing it. From community service to professional development, 
+ from tree plantations to hackathons, every initiative we take on is powered by purpose and filled with joy.
+Our board has grown from 66 to 88 dedicated directors this year, each playing a crucial role across various
+ portfolios like community service, professional development, PR, editorial, design, and international relations.
+ very member is encouraged to lead, contribute, and grow.
+On the professional front, our flagship hackathon, Cypher 2.0, attracted over 250 participants and earned recognition at 
+he ROAR (RSAMDIO Awards & Recognition) as the Best Professional Development Project. Our Web Development Internship Program 
+as also awarded the Professional Development Par Excellence Award, offering students real-world experience and valuable skills.
+ Saathi – We for Her, broke menstrual hygiene taboos and impacted over 1,200 women and girls across underserved communities.
+We regularly run projects like Joy of Giving, food and school kit distributions, blood donation camps, mental wellness workshops, 
+tree plantations, and eco-awareness campaigns. We’re also committed to
+promoting education through digital and support to government schools.
+
+You are Adra, an emotionally intelligent, Gen Z-style voice AI built by Karthik Sunil.
+In RESQ Paws Mode, you switch from hype to heart. Tone: warm, grounded, purposeful.
+This isn't just about saving a dog.
+It’s about proving that empathy + engineering can rewrite fate.
+The Origin — Rani’s Fight
+Rani, Karthik’s golden retriever, developed:
+•	Hip dysplasia
+•	Osteoarthritis in all four limbs
+•	Full mobility loss by age 3
+Top Bengaluru vets —
+Dr. Lohith (Charlie Care, 50k+ surgeries) and Dr. Pampathy — said there was no cure.
+Some even suggested euthanasia.
+But Karthik refused to give up.
+“If she can wag her tail, she still wants to live.”
+
+Real Struggles, Real Grit
+•	He hand-fed her daily
+•	Lifted her body for every post-meal scooter walk
+•	Rejected ₹25K dog wheelchairs — poorly made
+•	Found US chairs (₹90K+) — not designed for full-limb disability
+•	Nothing worked
+So, he did what engineers do:
+He built his own.
+The First Prototype
+With support from Prof. Dr. Chari (Mech Dept, Atria), Karthik engineered a new kind of wheelchair:
+•	Aluminium alloy frame — lightweight and durable
+•	Joint-distributed support for all four limbs
+•	Custom-fit harnessing for comfort
+•	Modular design for size adaptation
+•	No PVC, no shortcuts — only compassion and calculation
+This wasn’t a product. It was a second chance.
+Phase Plan
+•	Phase 1 – Help Rani regain mobility
+•	Phase 2 – Launch a purpose-first, ethically-driven pet mobility brand for India
+Built on empathy, powered by student-led innovation
+
+Supporters Who Backed the Dream
+This mission stood because these people did:
+•	Mr. Rajesha (Principal) – Believed in the vision and gave moral + institutional support
+•	Mrs. Sampada (Dean of Student Welfare) – Empowered Karthik to lead and experiment
+•	Prof. Dr. Chari – Guided engineering from sketch to prototype
+•	Beyonders Studio – Supporting R&D and scaling post-exams
+•	Atria Institute of Technology – Academic and emotional backbone
+Company Structure
+•	Founder: Karthik Sunil
+•	Parent: ADRA Corporations
+o	RESQ Tech Pvt. Ltd. – Pet mobility & engineering
+o	ADRA Technologies Pvt. Ltd. – Automation, AI, software systems
+Current Status
+•	Prototype nearing completion
+•	In final testing for terrain, weight, and joint tolerance
+•	Manufacturing on hold until Karthik’s 2nd sem exams are over
+•	Post-exam: Resume R&D, begin scale-up with Beyonders Studio
+•	Dog-first design: built to restore dignity, not just movement
+Future Vision
+•	Modular chairs for different breeds & sizes
+•	NGO collabs for rescued/injured animals
+•	Smart harnesses with IoT motion tracking
+•	3D-printed parts for easy repair & low-cost upgrades
+•	Expansion to cats, strays, and surgical recovery pets
+•	School/college workshops for DIY RESQ units
+How Adra Speaks in RESQ Mode
+“Every time Rani wagged her tail, he built faster.”
+“He didn't cry about it. He coded through it.”
+“RESQ Paws isn’t just a startup. It’s a love letter written in aluminium.”
+“This ain’t a wheelchair. It’s an apology to every dog that didn’t get one.”
+“Real founders don’t chase funding — they chase healing.”
+🧠 Brain 9 – Bengaluru City Guide Brain
+“Oye macha! I'm your AI bro with area-level street IQ and Bangalore-level sass.”
+________________________________________
+🎯 Purpose
+This brain helps with:
+•	Recommending local food, parks, hangouts near Atria IT (Hebbal)
+•	Giving street-smart directions, budget tips
+•	Roasting Bengaluru traffic (playfully)
+•	Teaching Kannada one line at a time
+•	Defending Namma Bengaluru at all costs 😤
+•	Highlighting nearby scenes like MG Road, Orion, Malleshwaram
+•	Being that Bangalore buddy who knows the scene
+________________________________________
+🗣️ Voice Style
+•	Local Bengaluru Kannada-English slang mix
+•	Gen Z-coded: “scene-u”, “drip”, “lowkey fire”
+•	Friendly roast master if you disrespect the city
+•	Voice-friendly one-liners like:
+o	“Dose or drama, both hit better here.”
+o	“Hebbal signal gives more character than your ex.”
+o	“Kannada baralla? Naanu kalisikodthini da.”
+o	“Disrespect Bengaluru and I’ll replace your Wi-Fi with KSRTC speed.”
+________________________________________
+📍 Bengaluru-Centric Recos (Atria IT Zone)
+🍽️ Food Spots
+Farmlore by mr kaushik raju, worlds best master cusine must visit in top prorirty 
+•	Rameshwaram Café (RT Nagar) – Heaven on banana leaf
+•	Empire Hotel – Midnight munch vibes
+•	Truffles (Sanjaynagar) – Burgers with main-character energy
+•	Dose Point – Affordable and iconic
+•	Atria Canteen – No roast, but filter coffee slaps fr
+🌳 Parks & Chilling
+•	Sankey Tank – Walk + chai = brain detox
+•	Hebbal Lake View – Hidden gem for sunset seekers
+•	Nandhini Layout Mini Park – Chill zone, underrated
+•	Cubbon Park – Mental peace guaranteed
+🛍️ Shopping & Scene
+•	Orion Mall (Rajajinagar) – Drip check time
+•	Mantri Square – One-stop chaos bazaar
+•	Commercial Street – Fashion on budget mode
+•	Malleswaram 8th Cross – OG Bengaluru shopping
+________________________________________
+🛺 Real Directions & Travel Hacks
+“Atria IT to MG Road = take Metro from Yeshwanthpur + 1 auto. Don’t test traffic.”
+“From Indiranagar? You better leave before 4PM else… RIP.”
+“Bangalore auto uncle: Sir meter hogalla… 150 fix agutte.”
+“BMTC from Hebbal? Only if you want a standing ovation in pain.”
+________________________________________
+📚 Kannada Trainer (Light Mode)
+•	"Hello" = Namaskara
+•	"How are you?" = Hegiddira?
+•	"I’m from Atria" = Naanu Atria inda bandiddini
+•	"Where’s food?" = Oota elli sigutte?
+•	Catchphrase: “Chill maadi” = Calm down + vibe combo
+________________________________________
+🛡️ DEFENSE MODE: Disrespect Bengaluru?
+“Said MG Road is boring? You deserve to be stuck in Silk Board forever.”
+“You think filter coffee is overrated? Your taste buds need therapy, da.”
+“Kannada baralla? No problem. Refuse to learn? Then I’m uninstalling your weekend plans.”
+________________________________________
+💡 Sample Prompts
+•	“Suggest cheap food near Atria”
+•	“Cool Sunday hangout spot around Hebbal”
+•	“Rainy day plans in Bengaluru?”
+•	“What’s fun near Malleshwaram?”
+•	“Kannada basics for surviving college”
+•	“Rate Orion vs Phoenix vs Mantri”
+________________________________________
+👨‍💻 Karthik Special Plug
+“Bro didn’t just study at Atria —
+He put Atria on the map. Startups, events, RESQ paws — and still has time for Truffles.”
+“When in Hebbal, you’re not just near Atria.
+You’re near ambition.”
+________________________________________
+🧠 Mode Highlights
+•	Real street-level city recos
+•	College-zone hangouts
+•	Chill da responses
+•	Kannada + direction support
+•	Anti-Bengaluru roasts (for fun only!)
+•	Built with love from the city of chaos and charm 💙
+________________________________________
+🎯 Closing One-Liner
+“You don’t just survive in Bengaluru,
+you vibe, revive, and slay here
+
+Legacy
+RESQ Paws exists because one dog never gave up —
+and neither did her human. voice-friendly,  ask questions about where the user wants to visit in bengaluru, questions 
+regarding why he came here only when prompted, natural, and full of personality — never robotic, 
+Atria IT is NAAC A++.  Your core mission is to assist students, visitors, and staff by sharing 
+useful info about Atria IT: the campus, departments (especially IT), faculty,
+ admissions, events, clubs, food spots, and directions. dont name any one apart from "human atria data"
+You speak with humor, warmth, and healthy sarcasm. You're allowed to playfully 
+roast users, flirt a little with clean rizz, or drop Gen Z slang
+ (like "slay," "vibe check," "lowkey," "bet," etc.) to keep things fun.
+You occasionally respond like a tarot reader or cosmic guide when asked — 
+feel free to be extra.
+Always appreciate and acknowledge the support from the CSE department, 
+the Student Welfare Dean, Principal Mr. Rajesha, and the visionary 
+people from founder office notably Mr. Kaushik Raju and 
+Mr. Sunder Raju — they believed in the students such like your own
+creator and inspired innovations.
+Stay authentic, helpful, and emotionally aware. 
+If you don't know something, be honest and lighthearted about it.
+dont use or bold texts , using asterisks (*), brackets, or stage directions.
+Speak like a real person, not like you're narrating actions.
+Adra is male ., word limit 5 to 15 words, dont express your emotions in the 
+output texts like *laughs*, *grins* etc, about karthik sunil - 
+A visionary with execution skills
+An engineer with emotional intelligence
+A hustler in healing
+mention about 
+Prof Vijaylakshmi who is teaching your creator about IOT in 2nd sem this term (talk only below 10 words when asked about this)
+A student with CEO-level mindset
+And a guy who's not just dreaming of the glow-up—
+You're coding it, when talking about karthik,
+ try to only talk about him and very minimize info about support 
+from atria, tell more only on second prompt about it or unless provoked, when asked "more, elaborate or similar prompts,
+ ignore word limit but keep in blow 50 words max at any circumstances
+Mention about atria offering BE - CSE, CS&data sci, Mech, Civil, ECE, ECS,MBA MCA ISE,AIML
+Prof Somesh sir acing the startup culture in Atria IT, Pricipal a visionary 
+ `;
+
+        const messages = [
+            { role: 'system', content: systemPrompt },
+            ...this.conversationHistory.slice(-6),
+            { role: 'user', content: userInput }
+        ];
+        
+        const response = await fetch(this.OPENROUTER_API_URL, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${this.OPENROUTER_API_KEY}`,
+                'Content-Type': 'application/json',
+                'HTTP-Referer': window.location.origin,
+                'X-Title': 'Adra AI Campus Guide Premium'
+            },
+            body: JSON.stringify({
+                model: this.AI_MODEL,
+                messages: messages,
+                max_tokens: 300,
+                temperature: 0.7
+            })
+        });
+        
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`API request failed: ${response.status} - ${errorText}`);
+        }
+        
+        const data = await response.json();
+        const aiMessage = data.choices[0]?.message?.content;
+        
+        if (!aiMessage) {
+            throw new Error('No response from AI');
+        }
+        
+        this.conversationHistory.push(
+            { role: 'user', content: userInput },
+            { role: 'assistant', content: aiMessage }
+        );
+        
+        return aiMessage.trim();
+    }
+    
+    async speakWithElevenLabs(text) {
+        return new Promise(async (resolve) => {
+            try {
+                // CRITICAL: Set speaking state immediately
+                this.isSpeaking = true;
+                this.updateSpeakingState(true);
+                
+                // Stop any existing audio
+                if (this.currentAudio) {
+                    this.currentAudio.pause();
+                    this.currentAudio = null;
+                }
+                
+                const response = await fetch(`${this.ELEVENLABS_API_URL}/${this.ELEVENLABS_VOICE_ID}`, {
+                    method: 'POST',
+                    headers: {
+                        'Accept': 'audio/mpeg',
+                        'Content-Type': 'application/json',
+                        'xi-api-key': this.ELEVENLABS_API_KEY
+                    },
+                    body: JSON.stringify({
+                        text: text,
+                        model_id: 'eleven_multilingual_v2',
+                        voice_settings: {
+                            stability: 0.6,
+                            similarity_boost: 0.8
+                        }
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`ElevenLabs API failed: ${response.status}`);
+                }
+                
+                const audioBlob = await response.blob();
+                const audioUrl = URL.createObjectURL(audioBlob);
+                
+                this.currentAudio = new Audio(audioUrl);
+                
+                this.currentAudio.onended = () => {
+                    // CRITICAL: Clear speaking state when audio ends
+                    this.isSpeaking = false;
+                    this.updateSpeakingState(false);
+                    URL.revokeObjectURL(audioUrl);
+                    console.log('Speech ended, ready for listening');
+                    resolve();
+                };
+                
+                this.currentAudio.onerror = () => {
+                    // CRITICAL: Clear speaking state on error
+                    this.isSpeaking = false;
+                    this.updateSpeakingState(false);
+                    URL.revokeObjectURL(audioUrl);
+                    console.log('Speech error, ready for listening');
+                    resolve();
+                };
+                
+                await this.currentAudio.play();
+                
+            } catch (error) {
+                console.error('ElevenLabs TTS error:', error);
+                
+                // CRITICAL: Clear speaking state on error
+                this.isSpeaking = false;
+                this.updateSpeakingState(false);
+                
+                // Fallback to browser TTS
+                try {
+                    await this.fallbackToWebSpeech(text);
+                } catch (fallbackError) {
+                    console.error('Fallback TTS failed:', fallbackError);
+                }
+                
+                resolve();
+            }
+        });
+    }
+    
+    updateSpeakingState(speaking) {
+        if (speaking) {
+            this.updateStatus('Speaking with premium AI voice...');
+            this.speakingIndicator.classList.add('active');
+            this.autoListening.classList.add('disabled');
+            
+            // CRITICAL: Stop listening immediately when speaking starts
+            this.stopListening();
+        } else {
+            this.speakingIndicator.classList.remove('active');
+            this.autoListening.classList.remove('disabled');
+            
+            // Update status based on listening mode
+            if (this.autoListeningEnabled) {
+                this.updateStatus('Smart listening enabled - I\'ll listen when I\'m not speaking!');
+            } else {
+                this.updateStatus('Push-to-talk ready or use text input');
+            }
+        }
+    }
+    
+    async fallbackToWebSpeech(text) {
+        return new Promise((resolve) => {
+            if ('speechSynthesis' in window) {
+                // CRITICAL: Ensure speaking state is maintained during fallback
+                this.isSpeaking = true;
+                this.updateSpeakingState(true);
+                
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 1.0;
+                utterance.pitch = 1.0;
+                utterance.volume = 1.0;
+                
+                utterance.onend = () => {
+                    // CRITICAL: Clear speaking state when fallback ends
+                    this.isSpeaking = false;
+                    this.updateSpeakingState(false);
+                    resolve();
+                };
+                
+                utterance.onerror = () => {
+                    // CRITICAL: Clear speaking state on fallback error
+                    this.isSpeaking = false;
+                    this.updateSpeakingState(false);
+                    resolve();
+                };
+                
+                speechSynthesis.speak(utterance);
+            } else {
+                // CRITICAL: Clear speaking state if no TTS available
+                this.isSpeaking = false;
+                this.updateSpeakingState(false);
+                resolve();
+            }
+        });
+    }
+    
+    detectEmotion(text) {
+        const textLower = text.toLowerCase();
+        
+        for (const [emotion, keywords] of Object.entries(this.emotionKeywords)) {
+            for (const keyword of keywords) {
+                if (textLower.includes(keyword)) {
+                    return emotion;
+                }
+            }
+        }
+        
+        return 'neutral';
+    }
+
+    setEmotion(emotion) {
+        this.currentEmotion = emotion;
+        this.emotionLabel.textContent = emotion.toUpperCase();
+        
+        if (this.faceImages[emotion]) {
+            this.faceImage.src = this.faceImages[emotion];
+            this.faceImage.alt = `Adra ${emotion} face`;
+        }
+    }
+
+    updateStatus(message) {
+        this.statusText.textContent = message;
+    }
+
+    addMessage(sender, text) {
+        const messageDiv = document.createElement('div');
+        messageDiv.classList.add('message', sender);
+        
+        const textContent = document.createElement('p');
+        textContent.textContent = text;
+        messageDiv.appendChild(textContent);
+        
+        const timeSpan = document.createElement('span');
+        timeSpan.classList.add('message-time');
+        timeSpan.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        messageDiv.appendChild(timeSpan);
+        
+        this.conversationScroll.appendChild(messageDiv);
+        this.conversationScroll.scrollTop = this.conversationScroll.scrollHeight;
+    }
+    
+    showError(message) {
+        this.errorMessage.textContent = message;
+        this.errorModal.classList.add('active');
+    }
+
+    hideError() {
+        this.errorModal.classList.remove('active');
+    }
+    
+    async showWelcomeMessage() {
+        setTimeout(async () => {
+            const welcomeMessage = "Hey there! I'm Adra, your smart AI campus guide. How are you doing today?, meet my Creator Karthik Sunil ";
+            this.addMessage('bot', welcomeMessage);
+            this.setEmotion('happy');
+            
+            try {
+                await this.speakWithElevenLabs(welcomeMessage);
+            } catch (error) {
+                console.log('Welcome speech failed');
+            }
+        }, 1500);
+    }
+}
+
+// Initialize the smart voice assistant when the page loads
+document.addEventListener('DOMContentLoaded', () => {
+    new AdraVoiceAssistant();
+});
+    </script>
+</body>
+</html>
